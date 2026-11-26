@@ -26,6 +26,10 @@
     ".local/share/PrismLauncher"
     ".local/share/lutris"
     ".local/share/Mindustry"
+    # Route/stream volumes and default devices. The EQ filter hides the raw
+    # speaker route, so its 100% can only be set once (pw-cli) and remembered;
+    # without this it resets to WirePlumber's 6% default every boot.
+    ".local/state/wireplumber"
   ];
 
   # Laptop power management

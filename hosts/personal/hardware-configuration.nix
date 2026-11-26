@@ -26,6 +26,20 @@
     enable = true;
     rawDeviceName = "alsa_output.pci-0000_c1_00.6.analog-stereo";
   };
+  # The filter sink hardcodes priority.session 1009, which ties the raw analog
+  # sink's own 1009 (1000 for dev 0, +9 for analog-*). WirePlumber breaks the
+  # tie in the raw node's favour, makes the *hidden* node the default sink, and
+  # every stream then fails to link to it ("2 of 2 PipeWire links failed to
+  # activate"). Demote the raw node so the filter is the default; Bluetooth
+  # (1010) and USB (1100+) still outrank both.
+  services.pipewire.wireplumber.extraConfig."51-framework-speakers-default" = {
+    "monitor.alsa.rules" = [{
+      matches = [{
+        "node.name" = config.hardware.framework.laptop13.audioEnhancement.rawDeviceName;
+      }];
+      actions.update-props."priority.session" = 1000;
+    }];
+  };
   # Community EC module: fan, LEDs and battery controls under sysfs.
   hardware.framework.enableKmod = true;
 
